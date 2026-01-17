@@ -1,0 +1,232 @@
+:root {
+    --primary-color: #007bff;
+    --danger-color: #dc3545;
+    --success-color: #28a745;
+    --bg-color: #f4f4f9;
+    --card-bg: #ffffff;
+    --border-color: #ccc;
+    --note-bg: #fff9c4;
+    --note-border: #fbc02d;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 650px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+h3 {
+    margin: 0 0 10px 0;
+    color: #444;
+    border-bottom: 2px solid var(--primary-color);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.info-text {
+    font-size: 0.85em;
+    color: #777;
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+input, select, textarea {
+    padding: 8px 10px;
+    margin: 5px 0;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 50px;
+}
+
+/* Header */
+#event-title {
+    font-size: 1.4em;
+    font-weight: bold;
+    border: 1px dashed #bbb;
+    background-color: #fffef0;
+}
+
+/* Sticky Note Style */
+#event-notes {
+    background-color: var(--note-bg);
+    border: 1px solid var(--note-border);
+    color: #555;
+    font-size: 0.9em;
+    min-height: 60px;
+}
+
+/* Menu List */
+.menu-item {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 5px;
+}
+.menu-item .menu-name { flex: 2; }
+.menu-item .menu-price { flex: 1; text-align: right; }
+
+/* Participant Card */
+.participant-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.participant-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee;
+}
+
+.participant-name {
+    font-weight: bold;
+    font-size: 1.1em;
+    width: 55%;
+}
+
+.payee-wrapper {
+    width: 40%;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.payee-label { font-size: 0.8em; color: #888; white-space: nowrap;}
+.participant-payee { font-size: 0.9em; }
+
+/* Order Rows */
+.order-row {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    margin-bottom: 5px;
+}
+.order-select { flex: 3; }
+.order-qty { flex: 1; text-align: center; }
+.order-total { 
+    flex: 2; 
+    text-align: right; 
+    font-weight: bold; 
+    color: #555; 
+    font-size: 0.9em; 
+    padding-right: 5px;
+}
+
+.participant-footer {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 2px dotted #eee;
+    text-align: right;
+    font-size: 1em;
+    background-color: #f9ffff;
+    padding: 10px;
+    border-radius: 5px;
+}
+.p-result-text {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.9em;
+    transition: 0.2s;
+}
+.btn-delete { background: var(--danger-color); color: white; width: 30px; height: 30px; padding: 0; font-weight: bold;}
+.btn-delete:hover { background: #c82333; }
+
+.btn-add { background: var(--success-color); color: white; width: 100%; padding: 8px; margin-top: 5px;}
+.btn-add-person { background: var(--primary-color); color: white; width: 100%; padding: 12px; font-size: 1em; font-weight: bold;}
+.btn-add-item { background: #17a2b8; color: white; padding: 5px 10px; margin-top: 5px; font-size: 0.85em;}
+
+/* Action Buttons Bottom */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+.btn-copy { 
+    background: #ffc107; 
+    color: #333; 
+    font-weight: bold; 
+    flex: 1; 
+    padding: 12px; 
+    font-size: 1em;
+    border: 1px solid #e0a800;
+}
+
+/* Total Section */
+.total-section {
+    text-align: right;
+    background-color: #e9ecef;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+#grand-total { margin: 0; color: var(--success-color); font-size: 1.8em; }
+
+/* === TAMPILAN KHUSUS HP (Mobile Responsive) === */
+@media (max-width: 480px) {
+    .container {
+        padding: 15px; 
+    }
+    .header-section {
+        display: flex;
+        flex-direction: column;
+    }
+    .menu-item {
+        flex-wrap: wrap;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 5px;
+        margin-bottom: 10px;
+    }
+    .menu-item .menu-name { width: 100%; flex: none; margin-bottom: 5px; }
+    .menu-item .menu-price { width: 80% !important; flex: none; }
+    .menu-item .btn-delete { width: 15%; margin-left: auto; }
+
+    .participant-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    .participant-name { width: 100%; }
+    .payee-wrapper { width: 100%; justify-content: space-between; }
+    .participant-payee { width: 70%; }
+    
+    .order-row {
+        gap: 2px;
+    }
+    .order-select { flex: 4; font-size: 0.85em; } 
+    .order-qty { flex: 1; padding: 8px 2px; text-align: center; }
+    .order-total { display: none; } /* Hide total per baris di HP */
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+}

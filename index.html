@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Split Bill - Auto Save</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="section header-section">
+            <label class="section-label">Judul Kegiatan:</label>
+            <input type="text" id="event-title" value="Mangan Siang Hisana" oninput="saveData()">
+            
+            <input type="text" id="event-date" placeholder="Tanggal (Opsional)" value="" oninput="saveData()">
+            
+            <label class="section-label" style="margin-top:10px; display:block;">Catatan Sementara (Coretan):</label>
+            <textarea id="event-notes" placeholder="Tulis info tambahan di sini (cth: Parkir 2k, Uang sisa kembalian 5k)..." oninput="saveData()"></textarea>
+        </div>
+
+        <hr>
+
+        <div class="section">
+            <h3>Detail Harga Satuan (Menu)</h3>
+            <div class="info-text">Ubah harga di sini, total semua orang otomatis berubah.</div>
+            <div id="menu-list">
+                </div>
+            <button class="btn-add" onclick="addMenu()">+ Tambah Menu Baru</button>
+        </div>
+
+        <hr>
+
+        <div class="section">
+            <h3>Detail Bayar (Per Orang)</h3>
+            <div id="participants-list">
+                </div>
+            <button class="btn-add-person" onclick="addParticipant()">+ Tambah Orang</button>
+        </div>
+
+        <hr>
+
+        <div class="section total-section">
+            <h3>Detail Total Pengeluaran</h3>
+            <h2 id="grand-total">Rp 0</h2>
+        </div>
+
+        <div class="section bank-section">
+            <label>Info Transfer (Rekening/E-Wallet):</label>
+            <textarea id="bank-info" oninput="saveData()">TF AGUNG: 901917812433 (Seabank)</textarea>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn-copy" onclick="copyReport()">📋 Salin Laporan (Format WA)</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
